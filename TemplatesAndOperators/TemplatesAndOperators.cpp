@@ -3,6 +3,25 @@
 
 #include <iostream>
 
+/*
+Templates Question:
+In game development, we often need to calculate totals across different data types.
+Sometimes we need to sum up int experience points,
+other times we need to sum up float distances or damage values.
+
+The Task
+Write a C++ function named accumulate that takes a standard std::vector<T> of any 
+numeric type and returns the sum of all elements in that vector.
+
+Constraints
+The function must be a template.
+It must work with int, float, and double.
+You should initialize your sum variable to 0 (or T()).
+*/
+
+
+
+
 int main()
 {
     std::cout << "Hello World!\n";
