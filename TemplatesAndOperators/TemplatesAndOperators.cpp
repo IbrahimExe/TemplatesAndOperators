@@ -2,6 +2,7 @@
 //
 
 #include <iostream>
+#include <vector>
 
 /*
 Templates Question:
@@ -19,7 +20,19 @@ It must work with int, float, and double.
 You should initialize your sum variable to 0 (or T()).
 */
 
+// Templates are a call for generic classes (classes or functions that can work with any data type) 
+template <typename T>                       
+T accumulate(const std::vector<T>& vec)
+{
+    T sum = T();
 
+    for (const T& val : vec)
+    {
+        sum += val;
+    }
+
+    return sum;
+}
 
 
 int main()
