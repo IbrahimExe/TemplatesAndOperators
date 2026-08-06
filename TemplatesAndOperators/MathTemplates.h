@@ -19,5 +19,36 @@ template <typename T> T divide(T a, T b)
 template <typename T> 
 class CalculatorWrapper
 {
+private:
+    T value;
+
+public:
+    // consturctors
+    CalculatorWrapper(T val) : value(val) {}
+    // getter for value
+    T getValue() const { return value; }
+
+    // arithmetic operators
+    CalculatorWrapper<T> operator+(const CalculatorWrapper<T>& other) const 
+    {
+        return CalculatorWrapper<T>(value + other.value);
+    }
+
+    CalculatorWrapper<T> operator-(const CalculatorWrapper<T>& other) const
+    {
+        return CalculatorWrapper<T>(value - other.value);
+    }
+
+    CalculatorWrapper<T> operator*(const CalculatorWrapper<T>& other) const 
+    {
+        return CalculatorWrapper<T>(value * other.value);
+    }
+
+    CalculatorWrapper<T> operator/(const CalculatorWrapper<T>& other) const 
+    {
+        if (other.value == 0) throw std::invalid_argument("Division by zero");
+        return CalculatorWrapper<T>(value / other.value);
+    }
+
 
 };
