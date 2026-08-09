@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <vector>
+#include "MathTemplates.h"
 
 /*
 Templates Question:
@@ -21,18 +22,18 @@ You should initialize your sum variable to 0 (or T()).
 */
 
 // Templates are a call for generic classes (classes or functions that can work with any data type) 
-template <typename T>                       
-T accumulate(const std::vector<T>& vec)
-{
-    T sum = T();
-
-    for (const T& val : vec)
-    {
-        sum += val;
-    }
-
-    return sum;
-}
+//template <typename T>                       
+//T accumulate(const std::vector<T>& vec)
+//{
+//    T sum = T();
+//
+//    for (const T& val : vec)
+//    {
+//        sum += val;
+//    }
+//
+//    return sum;
+//}
 
 /*
 
@@ -77,10 +78,84 @@ most efficient choice for this specific task compared to writing individual func
 each data type.
 
 */
-
-
-int main()
+template <typename T>
+void processExpression() 
 {
-    std::cout << "Hello World!\n";
+    T val1, val2;
+    char op;
+
+    std::cout << "\nEnter a simple mathematical expression (e.g., 5 + 10): ";
+    // std::cin will automatically parse the first number, the character, and the second number
+    std::cin >> val1 >> op >> val2;
+
+    CalculatorWrapper<T> num1(val1);
+    CalculatorWrapper<T> num2(val2);
+
+    try 
+    {
+        if (op == '+') 
+        {
+            CalculatorWrapper<T> result = num1 + num2;
+            std::cout << "Result: " << result.getValue() << "\n";
+        }
+        else if (op == '-')
+        {
+            CalculatorWrapper<T> result = num1 - num2;
+            std::cout << "Result: " << result.getValue() << "\n";
+        }
+        else if (op == '*') 
+        {
+            CalculatorWrapper<T> result = num1 * num2;
+            std::cout << "Result: " << result.getValue() << "\n";
+        }
+        else if (op == '/') 
+        {
+            CalculatorWrapper<T> result = num1 / num2;
+            std::cout << "Result: " << result.getValue() << "\n";
+        }
+        else 
+        {
+            std::cout << "Error: Unrecognized operator.\n";
+        }
+    }
+    catch (const std::exception& e) 
+    {
+        std::cout << "Error: " << e.what() << "\n";
+    }
+}
+
+int main() 
+{
+    int typeChoice;
+
+    std::cout << "Generic Template Calculator\n";
+    std::cout << "1. Integer (int)\n";
+    std::cout << "2. Floating Point (float)\n";
+    std::cout << "3. Double Precision (double)\n";
+    std::cout << "Select a Data Type (1-3): ";
+
+    if (!(std::cin >> typeChoice))
+    {
+        std::cout << "Invalid input.\n";
+        return 1;
+    }
+
+    switch (typeChoice) 
+    {
+    case 1:
+        processExpression<int>();
+        break;
+    case 2:
+        processExpression<float>();
+        break;
+    case 3:
+        processExpression<double>();
+        break;
+    default:
+        std::cout << "Invalid choice \n";
+        break;
+    }
+
+    return 0;
 }
 
